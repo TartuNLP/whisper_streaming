@@ -25,6 +25,7 @@ online: VACOnlineASRProcessor
 in_use = False
 
 LANGUAGE = os.environ.get('WHISPER_LANGUAGE', 'et')
+MODEL_DIR = os.environ.get('WHISPER_MODEL_DIR', '/app/model')
 
 
 # Copied from https://stackoverflow.com/a/16891418
