@@ -1,4 +1,5 @@
 import io
+import os
 import base64
 import librosa
 import logging
@@ -22,6 +23,10 @@ logger = logging.getLogger(__name__)
 asr = None
 online: VACOnlineASRProcessor
 in_use = False
+
+LANGUAGE = os.environ.get("WHISPER_LANGUAGE")
+MODEL_DIR = os.environ.get("WHISPER_MODEL_DIR")
+
 
 
 # Copied from https://stackoverflow.com/a/16891418
@@ -67,7 +72,9 @@ def init_asr(model_dir, language):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    init_asr(model_dir="/raid/rauno/whisper-large-v3-turbo-et-subs/ct2/", language="et")
+    # init_asr(model_dir="/raid/rauno/whisper-large-v3-turbo-et-subs/ct2/", language="et")
+    logger.info(f"Initializing ASR with model_dir={MODEL_DIR}, language={LANGUAGE}")
+    init_asr(model_dir=MODEL_DIR, language=LANGUAGE)
     yield
 
 app = FastAPI(lifespan=lifespan)
